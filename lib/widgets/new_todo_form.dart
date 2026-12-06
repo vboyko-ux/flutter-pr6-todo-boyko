@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
-/// Поле нової справи. Введений текст і помилка — ефемерний стан (setState).
-class NewTodoForm extends StatefulWidget {
-  const NewTodoForm({super.key, required this.onAdd});
+import '../state/todo_scope.dart';
 
-  final void Function(String title, String description) onAdd;
+/// Поле нової справи. Введений текст і помилка — ефемерний стан (setState).
+/// Сховище береться через [TodoScope.read] — без підписки, тож позначення
+/// справ у списку цю форму не перебудовує.
+class NewTodoForm extends StatefulWidget {
+  const NewTodoForm({super.key});
 
   @override
   State<NewTodoForm> createState() => _NewTodoFormState();
@@ -31,7 +33,7 @@ class _NewTodoFormState extends State<NewTodoForm> {
       setState(() => _error = 'Введіть назву справи');
       return;
     }
-    widget.onAdd(title, _description.text);
+    TodoScope.read(context).add(title, _description.text);
     _title.clear();
     _description.clear();
     setState(() {

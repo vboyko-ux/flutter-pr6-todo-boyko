@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../models/todo.dart';
+import '../state/todo_scope.dart';
 
 /// Редагування справи. Текст у полях — ефемерний стан цього екрана.
+/// Збереження йде прямо в сховище ([TodoScope.read]) — список оновлюється сам.
 class EditTodoScreen extends StatefulWidget {
-  const EditTodoScreen({super.key, required this.todo, required this.onSave});
+  const EditTodoScreen({super.key, required this.todo});
 
   final Todo todo;
-  final ValueChanged<Todo> onSave;
 
   @override
   State<EditTodoScreen> createState() => _EditTodoScreenState();
@@ -34,7 +35,7 @@ class _EditTodoScreenState extends State<EditTodoScreen> {
       setState(() => _error = 'Назва не може бути порожньою');
       return;
     }
-    widget.onSave(widget.todo.copyWith(
+    TodoScope.read(context).update(widget.todo.copyWith(
       title: title,
       description: _description.text.trim(),
       done: _done,
